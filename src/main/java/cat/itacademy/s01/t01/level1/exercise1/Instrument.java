@@ -16,6 +16,6 @@ public abstract class Instrument {
     public double getPrice(){
         return price;
     }
-    
+
     public abstract void play();
 }
