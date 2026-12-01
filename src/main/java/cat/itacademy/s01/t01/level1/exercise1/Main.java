@@ -2,12 +2,32 @@ package cat.itacademy.s01.t01.level1.exercise1;
 
 public class Main {
     public static void main(String[] args) {
-        Instrument guitar = new StringInstrument("Guitar", 100);
-        Instrument flute = new WindInstrument("flute", 50);
-        Instrument drums = new PercussionInstrument("Drume", 500);
 
-        guitar.play();
-        flute.play();
-        drums.play();
+        System.out.println("Program Started: ");
+
+        // Change this value to check both ways a class can be loaded.
+        boolean atributeCheck = false;
+
+        if (atributeCheck) {
+
+            //Access a static member initializes the class
+            System.out.println(Instrument.getStaticAtribute());
+
+        }else{
+
+            //Creating the first object initializes the object class.
+            System.out.println("First object.");
+            Instrument guitar = new StringInstrument("Guitar", 100);
+
+            //Class already loaded, static block will NOT execute again.
+            System.out.println("Second object.");
+            Instrument flute = new WindInstrument("flute", 50);
+            System.out.println("Third object.");
+            Instrument drums = new PercussionInstrument("Drume", 500);
+
+            guitar.play();
+            flute.play();
+            drums.play();
+        }
     }
 }
