@@ -7,7 +7,15 @@ public class Car {
 
     public Car(/*String brand, */String model, int power){
         //this.brand = brand; Can't be implemented as is static final.
-        this.model = model;
+        Car.model = model;
         this.power = power;
+    }
+
+    public static void brake() {
+        System.out.println("The vehicle is braking");
+    }
+
+    public void accelerate() {
+        System.out.println("The vehicle is accelerating");
     }
 }
