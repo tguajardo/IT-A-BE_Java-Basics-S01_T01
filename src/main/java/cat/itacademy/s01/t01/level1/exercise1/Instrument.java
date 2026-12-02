@@ -12,23 +12,15 @@ public abstract class Instrument {
 
     private final String name;
     private final double price;
-    private static final String staticAtribute = ">>Static atribute called.";
+    private static final String staticAttribute = ">>Static attribute called.";
 
     public Instrument(String name, double price){
         this.name = name;
         this.price = price;
     }
 
-    public String getName(){
-        return name;
-    }
-
-    public double getPrice(){
-        return price;
-    }
-
-    public static String getStaticAtribute(){
-        return staticAtribute;
+    public static String getStaticAttribute(){
+        return staticAttribute;
     }
 
     public abstract void play();

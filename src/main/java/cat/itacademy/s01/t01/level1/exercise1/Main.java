@@ -6,12 +6,12 @@ public class Main {
         System.out.println("Program Started: ");
 
         // Change this value to check both ways a class can be loaded.
-        boolean atributeCheck = false;
+        boolean loadViaStaticMember = false;
 
-        if (atributeCheck) {
+        if (loadViaStaticMember) {
 
             //Access a static member initializes the class
-            System.out.println(Instrument.getStaticAtribute());
+            System.out.println(Instrument.getStaticAttribute());
 
         }else{
 
