@@ -233,3 +233,16 @@ This exercise demonstrates that:
 - Static methods can be invoked without creating an object.
 - Non-static methods require an instance of the class.
 - Static methods cannot directly access instance attributes because they are not associated with a specific object.
+
+## Level 2 - Exercise 1 - Phone
+
+### Objective
+
+Practice combining class inheritance with interface implementation.
+
+The exercise demonstrates how a class can inherit attributes and behaviors from a parent class while also implementing
+multiple interfaces to provide additional functionality. The `Smartphone` class extends `Phone` and implements both
+`Camera` and `Clock`.
+
+This exercise shows how it's possible to create functionalities aside from the ones shown on classes, as Java doesn't 
+allow multiple class inheritance BUT allows multple interfaces implementations.
