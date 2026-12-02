@@ -8,10 +8,10 @@ public class Main {
 
         // Non-static method: requires an instance
         Car car1 = new Car("i30", 120);
-        System.out.println("\n---First object information---\n");
-        car1.accelerate();
 
         //Test code
+        System.out.println("\n---First object information---\n");
+        car1.accelerate();
         Car car2 = new Car("i10", 200);
 
         System.out.println("\n---First object information (again)---\n");
