@@ -13,9 +13,16 @@ public class Car {
 
     public static void brake() {
         System.out.println("The vehicle is braking");
+        System.out.println("Brand:"+Car.brand);
+        System.out.println("Model:" + Car.model);
+        // Cant call non-static attribute from static method
+        //System.out.println("Power:" + this.power);
     }
 
     public void accelerate() {
         System.out.println("The vehicle is accelerating");
+        System.out.println("Brand:" + Car.brand);
+        System.out.println("Model:" + Car.model);
+        System.out.println("Power:" + this.power);
     }
 }
