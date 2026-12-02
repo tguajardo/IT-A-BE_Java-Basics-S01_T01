@@ -91,3 +91,42 @@ The experiment demonstrates that:
 - Accessing a static member can trigger class loading.
 - Creating the first instance can also trigger class loading.
 - Instance initialization blocks execute once for every object created.
+
+## Level 1 - Exercise 2 - Cars
+
+### Objective
+
+Differences between `static` and `final` modifiers when applied to attributes and methods. How do they work with the 
+constructor.
+
+### First Point Analysis
+
+```java
+public class Car {
+
+    private static final String brand = "Hyundai";
+    private static String model;
+    private final int power;
+
+    public Car(String model, int power) {
+        this.model = model;
+        this.power = power;
+    }
+}
+```
+
+The implementation requires three attributes with different modifiers, leading to the following conclusions:
+
+- **static**: defines a field or method as belonging to the class rather than to a specific object. All instances share
+  the same value of a static field.
+- **final**: prevents a field from being reassigned after initialization. An instance field marked as `final` is
+  commonly initialized in the constructor.
+- **static final**: combines both modifiers. The field belongs to the class and can only be assigned once during class
+  initialization.
+
+#### Point 1 Conclusions
+
+- **power** can be initialized from the constructor because it is an instance attribute marked as `final`.
+- **brand** cannot be modified after initialization because it is declared as `static final`.
+- **model** affects all instances of the class because it is declared as `static` and therefore shared among all `Car`
+  objects.
