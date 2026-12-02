@@ -130,3 +130,106 @@ The implementation requires three attributes with different modifiers, leading t
 - **brand** cannot be modified after initialization because it is declared as `static final`.
 - **model** affects all instances of the class because it is declared as `static` and therefore shared among all `Car`
   objects.
+
+### Analysis Code
+
+To better understand the behavior of `static` and `final` modifiers, additional output was added to the methods.
+
+```java
+public static void brake() {
+    System.out.println("The vehicle is braking");
+    System.out.println("Brand: " + Car.brand);
+    System.out.println("Model: " + Car.model);
+
+    // Static methods cannot directly access instance attributes.
+    // System.out.println("Power: " + this.power);
+}
+
+public void accelerate() {
+    System.out.println("The vehicle is accelerating");
+    System.out.println("Brand: " + Car.brand);
+    System.out.println("Model: " + Car.model);
+    System.out.println("Power: " + this.power);
+}
+```
+
+The methods display the values of the attributes to observe their behavior. Since `brand` and `model` are declared as
+`static`, they belong to the class rather than to a specific object and are therefore accessed through `Car`.
+
+### Test Code
+
+```java
+System.out.println("\n--- First object information ---\n");
+car1.accelerate();
+
+Car car2 = new Car("i10", 200);
+
+System.out.println("\n--- First object information (again) ---\n");
+car1.accelerate();
+
+System.out.println("\n--- Second object information ---\n");
+car2.accelerate();
+```
+
+Two `Car` objects are created in the application, producing the following output:
+
+```text
+Program Started:
+
+The vehicle is braking
+Brand: Hyundai
+Model: null
+
+--- First object information ---
+
+The vehicle is accelerating
+Brand: Hyundai
+Model: i30
+Power: 120
+
+--- First object information (again) ---
+
+The vehicle is accelerating
+Brand: Hyundai
+Model: i10
+Power: 120
+
+--- Second object information ---
+
+The vehicle is accelerating
+Brand: Hyundai
+Model: i10
+Power: 200
+```
+
+### Results
+
+The output demonstrates the behavior of each modifier:
+
+- `brand` is declared as `static final`, so it belongs to the class and cannot be modified after initialization.
+- `model` is declared as `static`, meaning all instances share the same value.
+- `power` is declared as `final`, meaning each object must receive its value during construction and it cannot be
+  reassigned afterwards.
+
+When the second object is created with the model `"i10"`, the model of the first object also appears as `"i10"`. This
+occurs because both objects share the same static field.
+
+On the other hand, the power values remain independent:
+
+```text
+car1 -> Power: 120
+car2 -> Power: 200
+```
+
+because `power` is an instance attribute, not a static one.
+
+### Conclusions
+
+This exercise demonstrates that:
+
+- `static` attributes belong to the class and are shared by all instances.
+- `final` attributes can only be assigned once.
+- `static final` attributes behave as constants shared by every object of the class.
+- Static methods can be invoked without creating an object.
+- Non-static methods require an instance of the class.
+- Static methods cannot directly access instance attributes because they are not associated with a specific object.
