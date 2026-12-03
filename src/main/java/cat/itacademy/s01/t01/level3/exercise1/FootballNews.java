@@ -1,11 +1,11 @@
 package cat.itacademy.s01.t01.level3.exercise1;
 
-public class FootbalNews extends SportNews{
+public class FootballNews extends SportNews{
     private String competition;
     private String club;
     private String player;
 
-    public FootbalNews(String title, String competition, String club, String player){
+    public FootballNews(String title, String competition, String club, String player){
         super(title);
         this.competition = competition;
         this.club = club;
@@ -14,7 +14,7 @@ public class FootbalNews extends SportNews{
 
     @Override
     public double calculateNewsPrice() {
-        double price = 100;
+        double price = 300;
 
         if (competition.equalsIgnoreCase("Lliga de Campions")) {
             price += 100;

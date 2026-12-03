@@ -25,8 +25,25 @@ public class Writer {
         return this.dni;
     }
     // Valid DNI checker
+
     public static boolean isValidDni(String dni) {
-        return true;
+        String LETTERS = "TRWAGMYFPDXBNJZSQVHLCKE";
+
+        if (dni == null) {
+            return false;
+        }
+
+        dni = dni.trim().toUpperCase();
+
+        if (!dni.matches("\\d{8}[A-Z]")) {
+            return false;
+        }
+
+        int number = Integer.parseInt(dni.substring(0, 8));
+        char expectedLetter = LETTERS.charAt(number % 23);
+        char providedLetter = dni.charAt(8);
+
+        return expectedLetter == providedLetter;
     }
 
     public SportNews createSportNew(Scanner scanner){
@@ -51,7 +68,7 @@ public class Writer {
                 club = scanner.nextLine();
                 System.out.print("Player: ");
                 player = scanner.nextLine();
-                return new FootbalNews(title, competition, club, player);
+                return new FootballNews(title, competition, club, player);
             case 2:
                 System.out.print("Competition: ");
                 competition = scanner.nextLine();
