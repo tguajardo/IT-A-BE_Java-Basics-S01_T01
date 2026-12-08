@@ -24,6 +24,25 @@ public class Writer {
     public String getDni(){
         return this.dni;
     }
+    public static double getSalary() { return salary;}
+
+    // Static: raising the salary applies to every writer at once
+    public static void setSalary(double newSalary) {
+        salary = newSalary;
+    }
+
+    public void addSportNew(SportNews news) {
+        sportNews.add(news);
+    }
+
+    public SportNews findNewsByTitle(String title) {
+        for (SportNews news : sportNews) {
+            if (news.getTitle().equalsIgnoreCase(title)) {
+                return news;
+            }
+        }
+        return null;
+    }
     // Valid DNI checker
 
     public static boolean isValidDni(String dni) {
@@ -102,8 +121,12 @@ public class Writer {
         System.out.println("New not found.");
     }
 
-    public void showAllNews(){
-        for (SportNews sNews:sportNews){
+    public void showAllNews() {
+        if (sportNews.isEmpty()) {
+            System.out.println("This writer has no news.");
+            return;
+        }
+        for (SportNews sNews : sportNews) {
             System.out.println("Titular: " + sNews.getTitle());
         }
     }
