@@ -11,14 +11,14 @@ public class NewsRoom {
     }
 
     public boolean addWriter(String name, String dni) {
-
         if (!Writer.isValidDni(dni)) {
             return false;
         }
+        dni = dni.trim().toUpperCase();
+        final String normalizedDni = dni;
 
         boolean exists = writers.stream()
-                .anyMatch(writer -> writer.getDni().equals(dni));
-
+                .anyMatch(writer -> writer.getDni().equals(normalizedDni));
         if (exists) {
             return false;
         }
