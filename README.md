@@ -61,15 +61,17 @@ A static block is executed when the JVM loads the class for the first time. This
 An instance initialization block is executed every time a new object is created.
 
 Output program via static method:
+
 ````text
-Program Started: 
+Program Started:
 >Static block initiated.
 >>Static attribute called.
 ````
 
 Output program via Object creation:
+
 ```text
-Program Started: 
+Program Started:
 First object.
 >Static block initiated.
 >Non-static block initiated.
@@ -96,8 +98,7 @@ The experiment demonstrates that:
 
 ### Objective
 
-Differences between `static` and `final` modifiers when applied to attributes and methods. How do they work with the 
-constructor.
+Differences between `static` and `final` modifiers when applied to attributes and methods. How do they work with the constructor.
 
 ### First Point Analysis
 
@@ -244,5 +245,45 @@ The exercise demonstrates how a class can inherit attributes and behaviors from 
 multiple interfaces to provide additional functionality. The `Smartphone` class extends `Phone` and implements both
 `Camera` and `Clock`.
 
-This exercise shows how it's possible to create functionalities aside from the ones shown on classes, as Java doesn't 
+This exercise shows how it's possible to create functionalities aside from the ones shown on classes, as Java doesn't
 allow multiple class inheritance BUT allows multple interfaces implementations.
+
+## Level 3 - Exercise 1 - Sports Newsroom
+
+### Description
+
+This exercise implements a sports newsroom management system using object-oriented programming principles.
+
+### Concepts Practiced
+
+- Inheritance and polymorphism
+- Abstract classes and method overriding
+- Static and final attributes
+- Object composition
+- Collections management
+- Menu-driven console applications
+
+### Features
+
+- Create and manage journalists.
+- Add and remove news articles.
+- Display all articles written by a journalist.
+- Calculate article score according to sport-specific rules.
+- Calculate article price according to sport-specific rules.
+
+### Class Structure
+
+- `Journalist`
+- `News` (abstract)
+
+    - `FootballNews`
+    - `BasketballNews`
+    - `TennisNews`
+    - `F1News`
+    - `MotorcyclingNews`
+
+- `Main`
+
+### Key Learnings
+
+This exercise demonstrates how inheritance and polymorphism can be used to model different types of news while sharing common behavior through a common abstract base class.
